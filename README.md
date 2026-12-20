@@ -45,12 +45,18 @@ plugin.json   the plugin manifest
 plugin.cfg    the Klipper configuration (MCU, heater, sensor, fan, verify)
 ```
 
-## 3D models
+## Hardware files (3D models, BOM, docs)
 
-The `3d models` folder contains the 3D files for the parts:
+The 3D models, the bill of materials and the assembly and wiring
+documentation live in a separate repository, so they are not cloned onto the
+printer with the plugin:
 
-- `stl/` — STL files for 3D printing.
-- `sld/` — SolidWorks 3D model files.
+**https://github.com/alexshev86/hot-chamber-hardware**
+
+- `3d models/stl/` — STL files for 3D printing.
+- `3d models/sld/` — SolidWorks 3D model files.
+- `BOM.md` — bill of materials.
+- `docs/` — assembly and wiring documentation.
 
 ## Requirements
 
