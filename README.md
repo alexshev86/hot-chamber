@@ -45,6 +45,13 @@ plugin.json   the plugin manifest
 plugin.cfg    the Klipper configuration (MCU, heater, sensor, fan, verify)
 ```
 
+## 3D models
+
+The `3d models` folder contains the 3D files for the parts:
+
+- `stl/` — STL files for 3D printing.
+- `sld/` — SolidWorks 3D model files.
+
 ## Requirements
 
 - Kiln OS with plugin support (`requires_os`).
