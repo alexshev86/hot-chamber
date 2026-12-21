@@ -4,6 +4,26 @@ A Kiln OS plugin for the Flashforge AD5X that adds an actively heated chamber
 on a second MCU (EBB42, STM32G0B1): a chamber heater driven by an air
 temperature sensor, and a cooling fan that protects the heater element.
 
+## ⚠️ Important: power budget
+
+The AD5X uses a **150 W power supply**. The chamber heater and the nozzle
+heater must **not heat up at the same time from cold**: the combined inrush
+would trip the PSU (overpower / undervoltage shutdown). Holding a temperature
+needs far less power than the initial warm-up, so the safe workflow is to warm
+the chamber first, then print, then re-enable the chamber:
+
+1. Turn the chamber heater on and set the chamber temperature you want.
+2. Wait until the chamber reaches that temperature.
+3. Turn the chamber heater **off**.
+4. Start the print job.
+5. Wait for the start G-code to finish (the nozzle has reached its printing
+   temperature).
+6. Turn the chamber heater back on at your target temperature.
+
+After the initial warm-up the chamber only needs a fraction of the power to
+**hold** the temperature, so running it together with the nozzle heater during
+printing is fine.
+
 ## What it provides
 
 - **Chamber heater** — `[heater_generic chamber]` on `EBB42:PB13`.
