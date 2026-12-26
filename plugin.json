@@ -1,7 +1,7 @@
 {
   "name": "hot-chamber",
   "description": "Chamber heater on EBB42: PB13 heater, MAX31865 PT1000 sensor, cooling fan",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "alexshev86",
   "url": "https://github.com/alexshev86/hot-chamber",
   "requires_os": "1.4",
